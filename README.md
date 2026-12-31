@@ -240,12 +240,28 @@ src/cloudred/
 tests/                         pytest tests
 ```
 
-## License, citation, contact
+## License
 
-TODO: add a `LICENSE` file. `src/cloudred/sunpos.py` is licensed under the
-GPL-3.0-or-later (© 2012–2020 Hartwig Deneke and Jonas Witthuhn, TROPOS); this has
-to be taken into account for the license of the repository. The data are
-distributed under CC-BY-4.0.
+Copyright © 2026 <Johannes Happich, e.g. Name, TROPOS>
 
-TODO: citation of the data sets and of the publication describing the cloud
-regimes; contact.
+The code in this repository is free software: you can redistribute it and/or
+modify it under the terms of the GNU General Public License as published by the
+Free Software Foundation, either version 3 of the License, or (at your option)
+any later version. It is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See the [LICENSE](LICENSE) file for the full text.
+
+`src/cloudred/sunpos.py` is © 2012–2020 Hartwig Deneke and Jonas Witthuhn (TROPOS),
+also licensed under the GPL-3.0-or-later, and is included unchanged.
+
+The data sets produced with this code are distributed under the
+[Creative Commons Attribution 4.0 International license (CC-BY-4.0)](https://creativecommons.org/licenses/by/4.0/).
+This license applies to the data, not to the code. The CM SAF CLAAS-3 input data are
+subject to their own terms of use.
+
+## References (tba) 
+citation of the data sets and of the publication describing the cloud
+regimes.
+
+## Contact:
+happich@tropos.de
