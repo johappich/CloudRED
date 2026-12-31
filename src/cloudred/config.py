@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Configuration of the processing, read from a JSON file."""
 import json
 from dataclasses import dataclass, field, fields

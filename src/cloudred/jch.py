@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """
 Joint cloud property histograms (JCH) from CM SAF CLAAS-3.
 

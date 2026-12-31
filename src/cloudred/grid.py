@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """
 Helpers for the lat/lon grid and for the mapping of native SEVIRI pixels to it.
 

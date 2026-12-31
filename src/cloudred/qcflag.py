@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """
 Bit definitions of the quality flag (``qcflag``) of the JCH files.
 

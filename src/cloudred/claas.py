@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Access to the CM SAF CLAAS-3 input data (European cut-out, SEVIRI)."""
 import os
 
@@ -83,5 +84,5 @@ def open_claas3(dt, prod, data_dir, suffix="MD_eu"):
     try:
         return nc.Dataset(os.path.join(dir_, fn), 'r')
     except FileNotFoundError:
-        print(f'File not found: {os.path.join(dir_, fn)}')
+        #print(f'File not found: {os.path.join(dir_, fn)}')
         return None

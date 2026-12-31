@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Joint cloud property histograms and cloud regime labels from CM SAF CLAAS-3"
 readme = "README.md"
 requires-python = ">=3.9"
+license = {text = "GPL-3.0-or-later"}
 dependencies = [
     "numpy",
     "netCDF4",
