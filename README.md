@@ -242,7 +242,7 @@ tests/                         pytest tests
 
 ## License
 
-Copyright © 2026 <Johannes Happich, e.g. Name, TROPOS>
+Copyright © 2026 Johannes Happich (TROPOS)
 
 The code in this repository is free software: you can redistribute it and/or
 modify it under the terms of the GNU General Public License as published by the
