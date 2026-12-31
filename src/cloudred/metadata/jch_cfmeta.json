@@ -1,0 +1,211 @@
+{
+    "attributes": {
+        "Conventions": "CF-1.9, ACDD-1.3",
+        "title": "CM SAF CLAAS3-based Joint Cloud Property Histograms",
+        "institution": "Leibniz Institute for Tropospheric Research (TROPOS)",
+        "summary": "Joint histograms of cloud optical thickness, cloud top pressure and cloud top phase, with cloud fraction, derived from CM SAF CLAAS-3 SEVIRI data on a 0.5 degree grid every 15 minutes.",
+        "keywords": "clouds, cloud optical thickness, cloud top pressure, cloud phase, cloud fraction, SEVIRI, CLAAS-3",
+        "source": "CM SAF CLAAS-3 (MSG SEVIRI) cloud products",
+        "standard_name_vocabulary": "CF Standard Name Table v96",
+        "license": "CC-BY-4.0",
+        "references": "DUMMY: Author et al. (year), title, journal, https://doi.org/...",
+        "creator": "DUMMY Creator Name",
+        "creator_name": "DUMMY Creator Name",
+        "creator_email": "dummy@example.org",
+        "creator_url": "https://example.org/dummy",
+        "geospatial_lat_units": "degrees_north",
+        "geospatial_lon_units": "degrees_east",
+        "geospatial_lat_resolution": "0.5 degrees",
+        "geospatial_lon_resolution": "0.5 degrees",
+        "geospatial_bounds_crs": "EPSG:4326",
+        "time_coverage_resolution": "PT15M",
+        "instrument": "Earth Remote Sensing Instruments > Passive Remote Sensing > Spectrometers/Radiometers > Imaging Spectrometers/Radiometers > SEVIRI > Spinning Enhanced Visible and Infrared Imager",
+        "instrument_vocabulary": "GCMD Instruments, Version 8.1"
+    },
+    "dimensions": {
+        "time": -1,
+        "lon": -1,
+        "lat": -1,
+        "cot_mids": -1,
+        "ctp_mids": -1,
+        "cph": -1,
+        "nv": 2
+    },
+    "variables": {
+        "time": {
+            "type": "i8",
+            "shape": ["time"],
+            "attributes": {
+                "long_name": "time",
+                "standard_name": "time",
+                "calendar": "standard",
+                "units": "seconds since 1970-01-01 00:00:00 UTC"
+            }
+        },
+        "lon": {
+            "type": "f8",
+            "shape": ["lon"],
+            "attributes": {
+                "long_name": "longitude",
+                "standard_name": "longitude",
+                "bounds": "lon_bnds",
+                "units": "degrees_east",
+                "comment": "values refer to the bin midpoints"
+            }
+        },
+        "lat": {
+            "type": "f8",
+            "shape": ["lat"],
+            "attributes": {
+                "long_name": "latitude",
+                "standard_name": "latitude",
+                "bounds": "lat_bnds",
+                "units": "degrees_north",
+                "comment": "values refer to the bin midpoints"
+            }
+        },
+        "ctp_mids": {
+            "type": "f8",
+            "shape": ["ctp_mids"],
+            "attributes": {
+                "long_name": "midpoints of cloud top pressure bins",
+                "standard_name": "air_pressure_at_cloud_top",
+                "bounds": "ctp_bnds",
+                "units": "hPa"
+            }
+        },
+        "cot_mids": {
+            "type": "f8",
+            "shape": ["cot_mids"],
+            "attributes": {
+                "long_name": "midpoints of cloud optical thickness bins",
+                "standard_name": "atmosphere_optical_thickness_due_to_cloud",
+                "bounds": "cot_bnds",
+                "units": "1"
+            }
+        },
+        "cph": {
+            "type": "u1",
+            "shape": ["cph"],
+            "attributes": {
+                "long_name": "cloud phase at the cloud top",
+                "standard_name": "thermodynamic_phase_of_cloud_water_particles_at_cloud_top",
+                "flag_values": [0, 1],
+                "flag_meanings": "liquid ice"
+            }
+        },
+        "lon_bnds": {
+            "type": "f8",
+            "shape": ["lon", "nv"],
+            "attributes": {}
+        },
+        "lat_bnds": {
+            "type": "f8",
+            "shape": ["lat", "nv"],
+            "attributes": {}
+        },
+        "ctp_bnds": {
+            "type": "f8",
+            "shape": ["ctp_mids", "nv"],
+            "attributes": {}
+        },
+        "cot_bnds": {
+            "type": "f8",
+            "shape": ["cot_mids", "nv"],
+            "attributes": {}
+        },
+        "npixel": {
+            "type": "i2",
+            "shape": ["lat", "lon"],
+            "attributes": {
+                "long_name": "number of native SEVIRI pixels in lat/lon grid cell",
+                "standard_name": "number_of_observations",
+                "units": "1",
+                "coverage_content_type": "auxiliaryInformation"
+            }
+        },
+        "nvalid": {
+            "type": "i2",
+            "shape": ["time", "lat", "lon"],
+            "attributes": {
+                "long_name": "number of pixels in lat/lon grid cell with valid cloud mask, COT, CTP and cloud phase retrievals",
+                "standard_name": "number_of_observations",
+                "units": "1",
+                "coverage_content_type": "auxiliaryInformation"
+            }
+        },
+        "nclear": {
+            "type": "i2",
+            "shape": ["time", "lat", "lon"],
+            "attributes": {
+                "long_name": "number of clear pixels in lat/lon grid cell",
+                "standard_name": "number_of_observations",
+                "units": "1",
+                "comment": "based on the CMA product: pixels flagged as cloud free (cma = 0)",
+                "coverage_content_type": "auxiliaryInformation",
+                "_FillValue": -1
+            }
+        },
+        "ncloudy": {
+            "type": "i2",
+            "shape": ["time", "lat", "lon"],
+            "attributes": {
+                "long_name": "number of cloudy pixels in lat/lon grid cell",
+                "standard_name": "number_of_observations",
+                "units": "1",
+                "comment": "based on the CMA product: pixels flagged as cloudy (cma = 1)",
+                "coverage_content_type": "auxiliaryInformation",
+                "_FillValue": -1
+            }
+        },
+        "qcflag": {
+            "type": "u2",
+            "shape": ["time", "lat", "lon"],
+            "attributes": {
+                "long_name": "quality flags",
+                "standard_name": "quality_flag",
+                "units": "1",
+                "valid_range": [0, 65535],
+                "flag_masks":  [1, 2, 4, 8, 16, 32, 32768, 64, 128, 256, 1536, 1536, 1536, 1536, 2048, 4096, 24576, 24576, 24576],
+                "flag_values": [1, 2, 4, 8, 16, 32, 32768, 64, 128, 256,    0,  512, 1024, 1536, 2048, 4096,  8192, 16384, 24576],
+                "flag_meanings": "cpp_exists ctx_exists cma_exists cot_valid ctp_valid cma_valid cph_valid cot_good ctp_good cma_good night twilight daylight high_sun snow_ice sunglint msg2 msg3 msg4",
+                "comment": "Bit-coded flags. cpp_exists: COT file found; ctx_exists: CTP file found and cloud mask available. cma_valid, cot_valid and cph_valid: valid retrievals for at least 90 % of the native pixels of the grid cell. ctp_valid: valid CTP for at least 90 % of the cloudy pixels; the number of valid pixels is counted as at least 5, so cells with very few cloudy pixels are never flagged as invalid. cma_good, cot_good and ctp_good: same thresholds for pixels that fulfil the product quality criteria (ctp_good with the same minimum of 5). night, twilight, daylight and high_sun (bit field, mask 1536) correspond to solar zenith angles of at least 95, 84 to 95, 75 to 84 and below 75 degrees (default limits, config sza_lims). snow_ice and sunglint: at least one pixel of the grid cell is flagged in the COT processing flags. msg2 to msg4 (bit field, mask 24576) give the satellite (Meteosat-9 to -11). Value 0 of this field means MSG-1 (Meteosat-8), but is also set if the COT file is missing or the platform is unknown; it is not listed in flag_values, because CF checkers reject repeated flag_values.",
+                "coverage_content_type": "qualityInformation"
+            }
+        },
+        "cfc": {
+            "type": "i2",
+            "shape": ["time", "lat", "lon"],
+            "attributes": {
+                "long_name": "cloud fraction",
+                "standard_name": "cloud_area_fraction",
+                "units": "percent",
+                "scale_factor": 0.01,
+                "add_offset": 0.0,
+                "_FillValue": -1,
+                "comment": "100 * ncloudy / (number of pixels with valid cloud mask); only set where cma_valid is flagged in qcflag",
+                "coverage_content_type": "physicalMeasurement",
+                "ancillary_variables": "nclear ncloudy qcflag"
+            }
+        },
+        "jch": {
+            "type": "i2",
+            "shape": ["time", "lat", "lon", "cot_mids", "ctp_mids", "cph"],
+            "attributes": {
+                "long_name": "joint cloud property histogram of cloud optical thickness, cloud top pressure and cloud top phase",
+                "units": "percent",
+                "scale_factor": 0.01,
+                "add_offset": 0.0,
+                "_FillValue": -1,
+                "comment": "Three-dimensional joint histogram of cloud properties: cloud optical thickness (cot_mids), cloud top pressure (ctp_mids) and cloud top phase (cph), given for each time step and grid cell. Values are percentages of all valid pixels in the grid cell (pixels with valid retrievals of all cloud properties plus clear pixels); the percentage missing to 100 is the clear-sky fraction.",
+                "coverage_content_type": "physicalMeasurement",
+                "ancillary_variables": "nvalid qcflag"
+            },
+            "encoding": {
+                "zlib": true,
+                "complevel": 4,
+                "chunksizes": [1, 15, 24, 13, 15, 2]
+            }
+        }
+    }
+}

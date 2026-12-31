@@ -1,0 +1,36 @@
+
+
+
+{
+    "fn_geoloc"  : "/Volumes/satellite/home/happich/CLAAS3/cma/2026/CM_SAF_CLAAS3_L2_AUX.nc",
+    "claas_dir"  : "/Volumes/satellite/home/happich/CLAAS3",
+
+
+ 
+    "jch_dir"        : "/Volumes/satellite/home/happich/JCH",
+    "jch_fn_fmt"     : "cloudred_jch_{0}.lin_c3sar.nc",
+
+
+    "crlabel_dir"    : "/Volumes/satellite/home/happich/LABEL",
+    "crlabel_fn_fmt" : "cloudred_label_{0}_lin_c3sar.nc",
+    "cost_matrix"    : "./data/cost_matrix.npy",
+    "centroids"      : "./data/centroids.npy",
+    "claas3_suffix"  : "UD",	
+
+	
+    "nlat"       :    3,
+    "lat_min"    :  51.45,
+    "lat_max"    :  52.95,
+    "nlon"       :    3,
+    "lon_min"    : 13.27,
+	"lon_max"    :  14.87,
+    "cot_bnds"   : [  0.0,   0.3,  0.6,   1.3,   2.2,   3.6,   5.8,   9.4,  15.0,  23.0,
+        41.0,  60.0,  80.0, 150.1],
+    "ctp_bnds"   : [1.00e+00, 9.00e+01, 1.80e+02, 2.45e+02, 3.10e+02, 3.75e+02, 4.40e+02,
+       5.00e+02, 5.60e+02, 6.20e+02, 6.80e+02, 7.40e+02, 8.00e+02, 8.75e+02,
+       9.50e+02, 1.10e+03],
+    "region"     : "Lindenberg",
+    "sza_lims"   : [95.0, 84.0, 75.0],
+	"sza_lim1"   : 75.0,
+	"sza_lim2"   : 84.0
+}

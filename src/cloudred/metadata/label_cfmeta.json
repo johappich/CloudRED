@@ -1,0 +1,70 @@
+{
+    "attributes": {
+        "title": "CM SAF CLAAS3-based Cloud Regime Labels",
+        "summary": "Cloud regime labels, mixed cloud regime fractions and cloud regime centroids derived from joint histograms of cloud optical thickness, cloud top pressure and cloud phase (CM SAF CLAAS-3, SEVIRI) on a 0.5 degree grid every 15 minutes.",
+        "keywords": "clouds, cloud regimes, cloud optical thickness, cloud top pressure, cloud phase, cloud fraction, SEVIRI, CLAAS-3",
+        "source": "Derived from the CM SAF CLAAS3-based Joint Cloud Property Histograms by assigning each histogram to the closest cloud regime centroid",
+        "references": "DUMMY: Author et al. (year), title of the paper defining the cloud regimes, journal, https://doi.org/..."
+    },
+    "dimensions": {
+        "cloud_regime": -1
+    },
+    "variables": {
+        "cloud_regime": {
+            "type": "i1",
+            "shape": ["cloud_regime"],
+            "attributes": {
+                "long_name": "cloud regime index",
+                "flag_values": [0, 1, 2, 3, 4, 5, 6, 7],
+                "flag_meanings": "H-Thin H-Medium H-Thick M-Mix M-Thick L-Broken L-Thick Clear",
+                "comment": "index of the cloud regime; same coding as crlabel. The regimes are defined in the publication given in the global attribute references."
+            }
+        },
+        "crlabel": {
+            "type": "i1",
+            "shape": ["time", "lat", "lon"],
+            "attributes": {
+                "long_name": "cloud regime labels",
+                "valid_range": [0, 7],
+                "flag_values": [0, 1, 2, 3, 4, 5, 6, 7],
+                "flag_meanings": "H-Thin H-Medium H-Thick M-Mix M-Thick L-Broken L-Thick Clear",
+                "comment": "cloud regime index of the grid cell; values correspond to the cloud_regime coordinate",
+                "coverage_content_type": "thematicClassification",
+                "_FillValue": -1
+            },
+            "encoding": {
+                "zlib": true
+            }
+        },
+        "mixed_label": {
+            "type": "f4",
+            "shape": ["time", "lat", "lon", "cloud_regime"],
+            "attributes": {
+                "long_name": "mixed cloud regime fractions",
+                "units": "1",
+                "valid_range": [0.0, 1.0],
+                "comment": "Convex combination of the cloud regime centroids along the cloud_regime dimension. Each element is the fraction of the corresponding cloud regime; values sum to 1 along cloud_regime.",
+                "coverage_content_type": "modelResult",
+                "_FillValue": -1.0
+            },
+            "encoding": {
+                "zlib": true
+            }
+        },
+        "centroids": {
+            "type": "f8",
+            "shape": ["cot_mids", "ctp_mids", "cph", "cloud_regime"],
+            "attributes": {
+                "long_name": "centroids of the cloud regimes",
+                "units": "percent",
+                "valid_range": [0, 100],
+                "comment": "Percentage in each cloud optical thickness / cloud top pressure / cloud phase bin, using the binning of jch. The clear-sky component of the centroids is not stored.",
+                "coverage_content_type": "modelResult",
+                "_FillValue": -1.0
+            },
+            "encoding": {
+                "zlib": true
+            }
+        }
+    }
+}

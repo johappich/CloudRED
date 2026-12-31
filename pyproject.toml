@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudred"
+version = "0.1.0"
+description = "Joint cloud property histograms and cloud regime labels from CM SAF CLAAS-3"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "netCDF4",
+    "scipy",
+    "pandas",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+cloudred = "cloudred.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+cloudred = ["metadata/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
